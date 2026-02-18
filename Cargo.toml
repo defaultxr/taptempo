@@ -1,0 +1,14 @@
+[package]
+name = "taptempo"
+version = "0.5.0"
+description = "Measure tempo in your terminal by tapping a key."
+homepage = "https://w.struct.ws/taptempo"
+repository = "https://github.com/defaultxr/taptempo"
+authors = ["modula t. worm <modula-t@pm.me>"]
+readme = "README.org"
+license = "MIT"
+edition = "2024"
+
+[dependencies]
+ringbuffer = "0.16.0"
+termios = "0.3.3"

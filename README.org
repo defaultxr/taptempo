@@ -1,0 +1,55 @@
+#+TITLE: taptempo
+#+DATE: <2026-02-14 Sat 11:33>
+#+DESCRIPTION: Measure tempo in your terminal by tapping a key.
+
+~taptempo~ is as described: a simple terminal utility to measure out the tempo of repeated keypresses. Start the program, tap a key to the beat of a song, and it will tell you the approximate BPM (among other measurements).
+
+*Note:* This is only my second real Rust project, so the code is likely neither ideal nor idiomatic.
+
+* Installation
+
+1. ~cd~ into taptempo's directory: ~cd path/to/taptempo~
+2. Build the project: ~cargo build~
+3. Copy the binary to somewhere in your ~$PATH~: ~cp target/debug/taptempo some/directory/on/your/path/~
+
+...And that's it!
+
+* Usage
+
+taptempo supports these command line arguments:
+
+~taptempo [-h/--help] [-V/--version], [-s/--samples N]~
+
+- ~-h~ or ~--help~ - Get an overview of taptempo and how to invoke it.
+- ~-V~ or ~--version~ - Get version information.
+- ~-s~ or ~--samples~ - Specify the maximum number of samples for calculating the average.
+
+* Output
+
+When you first start taptempo, it will prompt you to begin tapping a key to the beat:
+
+#+begin_src
+  Tap any key to the beat, or press q or Esc to quit...
+#+end_src
+
+After you've tapped a key at least twice, taptempo's output will look like the following:
+
+#+begin_src
+  BPM: 125.01   Hz: 2.0835   Δms: 479.97   Lms: 477.78   #: 15/16
+#+end_src
+
+From left to right, the five elements shown are:
+
+- ~BPM~ - Averaged tempo in beats per minute.
+- ~Hz~ - Averaged tempo in Hertz (cycles per second; often used for oscillators).
+- ~Δms~ - Averaged time between keypresses, in milliseconds.
+- ~Lms~ - Time between your last keypress and the previous one, in milliseconds.
+- ~#~ - Number of samples recorded, and the total capacity of the sample buffer.
+
+For ease of reading, the measurements are color-coded: averages are green, last delta is cyan, and number of samples is yellow.
+
+* Future
+
+- Handle EOF.
+- Add a flag to set color usage, i.e. ~--color never~ and ~--color always~, like ~ls~. ~auto~ should be the default.
+- ~--report~ flag to withhold output until the program ends, and then print a summary with one item per line.
